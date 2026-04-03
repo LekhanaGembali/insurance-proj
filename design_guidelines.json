@@ -1,0 +1,136 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 4: Swiss & High-Contrast",
+  "design_philosophy": "A dashboard-first parametric insurance platform built for extreme clarity, trust, and operational efficiency. Gig workers need fast, high-contrast access to their active coverage and payouts, particularly on mobile devices. Admins require dense, data-rich 'Control Room' grids to manage complex disruption events and fraud alerts. We utilize the Swiss archetype for objective authority, pairing rigid geometry with stark contrasts.",
+  "colors": {
+    "background": {
+      "base": "#F8F9FA",
+      "surface": "#FFFFFF",
+      "muted": "#F1F5F9"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "inverse": "#FFFFFF",
+      "accent": "#2563EB"
+    },
+    "primary": {
+      "default": "#2563EB",
+      "hover": "#1D4ED8",
+      "foreground": "#FFFFFF"
+    },
+    "status": {
+      "disruption_alert": "#DC2626",
+      "fraud_warning": "#F59E0B",
+      "active_coverage": "#16A34A",
+      "inactive": "#94A3B8"
+    },
+    "border": {
+      "default": "#E2E8F0",
+      "focus": "#93C5FD"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "sizes": {
+      "h1": "text-4xl sm:text-5xl tracking-tight font-bold text-slate-900",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-semibold text-slate-900",
+      "h3": "text-xl sm:text-2xl font-medium text-slate-800",
+      "h4": "text-lg sm:text-xl font-medium text-slate-800",
+      "body": "text-base text-slate-600 leading-relaxed",
+      "small": "text-sm text-slate-500",
+      "kpi": "text-3xl sm:text-4xl font-semibold tracking-tighter text-slate-900",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-slate-500"
+    }
+  },
+  "spacing_and_layout": {
+    "admin_dashboard": {
+      "grid": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6",
+      "card_padding": "p-6",
+      "alignment": "Strict grid hierarchy. F-pattern layout with key metrics (Claims Paid, Active Disruptions) in the top-left."
+    },
+    "worker_dashboard": {
+      "grid": "grid-cols-1 sm:grid-cols-2 gap-4",
+      "card_padding": "p-4 sm:p-6",
+      "alignment": "Mobile-first stacked layout. Generous vertical spacing (gap-6) between modules for tap-targets."
+    },
+    "containers": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "surface_treatment": "Cardless or flat solid surfaces with 1px border-slate-200. No heavy drop shadows. Sharp or slightly rounded corners (rounded-lg maximum)."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-blue-600 text-white rounded-md px-4 py-2 hover:bg-blue-700 transition-colors focus:ring-2 focus:ring-blue-300 focus:outline-none",
+      "secondary": "bg-white text-slate-700 border border-slate-200 rounded-md px-4 py-2 hover:bg-slate-50 transition-colors"
+    },
+    "cards": {
+      "default": "bg-white border border-slate-200 rounded-lg p-6 flex flex-col hover:-translate-y-1 hover:shadow-md transition-all duration-200",
+      "metric": "flex flex-col gap-1",
+      "alert": "border-red-200 bg-red-50 text-red-900"
+    },
+    "forms": {
+      "input": "w-full border border-slate-300 rounded-md px-3 py-2 text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all",
+      "label": "block text-sm font-medium text-slate-700 mb-1"
+    },
+    "navigation": {
+      "admin": "Collapsible left sidebar on desktop, hamburger menu on mobile. High contrast active states (bg-slate-100 text-blue-600).",
+      "worker": "Fixed bottom navigation for mobile, top navigation bar for desktop."
+    },
+    "data_display": {
+      "tables": "w-full text-left text-sm text-slate-600. Headers are uppercase, tight tracking, text-xs text-slate-500 border-b border-slate-200.",
+      "badges": "inline-flex items-center px-2 py-0.5 rounded text-xs font-medium"
+    }
+  },
+  "motion_and_interaction": {
+    "hover_states": "All interactive elements must have explicit hover states (color shift or subtle transform).",
+    "transitions": "transition-all duration-200 ease-in-out",
+    "page_load": "Staggered fade-in for dashboard widgets (framer-motion).",
+    "feedback": "Use toast notifications (Sonner) for claim approvals, policy purchases, and disruption activations."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1759692071706-55a314b169f3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwyfHxkZWxpdmVyeSUyMHdvcmtlciUyMHJhaW58ZW58MHx8fHwxNzc1MjMwMjI2fDA&ixlib=rb-4.1.0&q=85",
+        "category": "Hero / Login",
+        "description": "Delivery worker in heavy rain - evokes the core problem of external disruptions."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1607712244609-76ae07847201?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxkZWxpdmVyeSUyMHdvcmtlciUyMHBob25lfGVufDB8fHx8MTc3NTIzMDIyNnww&ixlib=rb-4.1.0&q=85",
+        "category": "Worker Profile",
+        "description": "Worker with phone, representing the gig worker persona."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1761252986826-b38b46d2f5c3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxjaXR5JTIwZXh0cmVtZSUyMHdlYXRoZXJ8ZW58MHx8fHwxNzc1MjMwMjI2fDA&ixlib=rb-4.1.0&q=85",
+        "category": "Disruption Alert / Admin",
+        "description": "Flooded street, representing a severe weather disruption event in the admin panel."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1771865200657-22e127497422?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwxfHxjaXR5JTIwZXh0cmVtZSUyMHdlYXRoZXJ8ZW58MHx8fHwxNzc1MjMwMjI2fDA&ixlib=rb-4.1.0&q=85",
+        "category": "Disruption Alert / Admin",
+        "description": "Snow plow clearing street, representing another extreme weather condition."
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "usage": "Use bold, clear icons for dashboard navigation and status indicators (e.g., CloudRain for disruptions, ShieldCheck for active policy)."
+    }
+  },
+  "accessibility": {
+    "contrast": "All text must pass WCAG AA. Use text-slate-900 on white backgrounds, text-white on blue-600 backgrounds.",
+    "focus": "All form inputs and buttons must have visible focus rings (focus:ring-2 focus:ring-blue-300).",
+    "testing": "All interactive elements MUST include a data-testid attribute (e.g., data-testid='policy-purchase-button')."
+  },
+  "instructions_to_main_agent": [
+    "Prioritize a clean, dense dashboard layout using Tailwind CSS. Avoid decorative gradients or unnecessary blur effects.",
+    "Implement two distinct views: Worker Dashboard (mobile-first, clear KPIs) and Admin Dashboard (data-heavy, grid-based).",
+    "Use Shadcn UI for complex interactive components (Tables, Dialogs, Selects) and customize them to fit the flat, high-contrast Swiss archetype.",
+    "Ensure all monetary values and numbers use the monospace font (JetBrains Mono) for tabular alignment.",
+    "Do NOT use placeholder images. Use the provided Unsplash URLs for login backgrounds, profile avatars, and disruption event thumbnails.",
+    "Apply data-testid to every button, link, and input for testing.",
+    "Color codes: Disruption alerts MUST use red (#DC2626), Fraud warnings use amber (#F59E0B), Active policies use green (#16A34A).",
+    "For the admin 'Create Disruption' module, use a modal or slide-over layout to keep the user in the context of the active dashboard."
+  ]
+}
