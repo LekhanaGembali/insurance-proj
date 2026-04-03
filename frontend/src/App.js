@@ -1,53 +1,150 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from '@/components/ui/sonner';
+import './App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Pages
+import LandingPage from './pages/LandingPage';
+import WorkerDashboard from './pages/WorkerDashboard';
+import WorkerProfile from './pages/WorkerProfile';
+import PolicyPurchase from './pages/PolicyPurchase';
+import RiskAdjustment from './pages/RiskAdjustment';
+import WeatherAlert from './pages/WeatherAlert';
+import PayoutSuccess from './pages/PayoutSuccess';
+import ClaimHistory from './pages/ClaimHistory';
+import AdminDashboard from './pages/AdminDashboard';
+import DisruptionManagement from './pages/DisruptionManagement';
+import ClaimsManagement from './pages/ClaimsManagement';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Context
+import { AuthProvider, useAuth } from './context/AuthContext';
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+function PrivateRoute({ children, requireAdmin = false }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-lg text-slate-600">Loading...</div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/" />;
+  }
+
+  if (requireAdmin && user.role !== 'admin') {
+    return <Navigate to="/dashboard" />;
+  }
+
+  return children;
+}
+
+function AppRoutes() {
+  const { user } = useAuth();
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <Routes>
+      <Route path="/" element={user ? <Navigate to={user.role === 'admin' ? '/admin' : '/dashboard'} /> : <LandingPage />} />
+      
+      {/* Worker Routes */}
+      <Route
+        path="/dashboard"
+        element={
+          <PrivateRoute>
+            <WorkerDashboard />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <PrivateRoute>
+            <WorkerProfile />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/policies"
+        element={
+          <PrivateRoute>
+            <PolicyPurchase />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/risk-adjustment"
+        element={
+          <PrivateRoute>
+            <RiskAdjustment />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/weather-alert"
+        element={
+          <PrivateRoute>
+            <WeatherAlert />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/payout-success"
+        element={
+          <PrivateRoute>
+            <PayoutSuccess />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/claim-history"
+        element={
+          <PrivateRoute>
+            <ClaimHistory />
+          </PrivateRoute>
+        }
+      />
+      
+      {/* Admin Routes */}
+      <Route
+        path="/admin"
+        element={
+          <PrivateRoute requireAdmin={true}>
+            <AdminDashboard />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/admin/disruptions"
+        element={
+          <PrivateRoute requireAdmin={true}>
+            <DisruptionManagement />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/admin/claims"
+        element={
+          <PrivateRoute requireAdmin={true}>
+            <ClaimsManagement />
+          </PrivateRoute>
+        }
+      />
+    </Routes>
   );
-};
+}
 
 function App() {
   return (
-    <div className="App">
+    <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <div className="App">
+          <AppRoutes />
+          <Toaster position="top-right" />
+        </div>
       </BrowserRouter>
-    </div>
+    </AuthProvider>
   );
 }
 
